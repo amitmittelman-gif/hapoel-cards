@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>כרטיסי הפועל תל אביב</title>
+<meta name="theme-color" content="#b21820">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="הפועל כרטיסים">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ===== תפריט ראשי ===== -->
+  <section id="screen-menu" class="screen active">
+    <header class="hero">
+      <div class="crest">אח"א</div>
+      <h1>כרטיסי שחקנים<br>הפועל תל אביב</h1>
+    </header>
+
+    <div class="menu-grid">
+      <button class="menu-btn" data-go="learn">
+        <span class="menu-icon">🖼️</span>
+        <span>להכיר את השחקנים</span>
+      </button>
+      <button class="menu-btn" data-go="memory">
+        <span class="menu-icon">🧠</span>
+        <span>משחק זיכרון</span>
+      </button>
+      <button class="menu-btn" data-go="typing">
+        <span class="menu-icon">✍️</span>
+        <span>לכתוב את השם</span>
+      </button>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-label"><span id="progress-count">0</span> מתוך 23 שחקנים ברמת אלוף ⭐⭐⭐</div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+  </section>
+
+  <!-- ===== מסך: להכיר את השחקנים ===== -->
+  <section id="screen-learn" class="screen">
+    <div class="topbar">
+      <button class="back-btn" data-go="menu">→ תפריט</button>
+      <div class="topbar-title">להכיר את השחקנים</div>
+      <div class="topbar-spacer"></div>
+    </div>
+
+    <div class="flashcard-wrap">
+      <div class="flashcard" id="flashcard">
+        <div class="flashcard-number" id="learn-number">1</div>
+        <div class="flashcard-photos">
+          <img class="flashcard-photo" id="learn-photo-1" src="" alt="">
+          <img class="flashcard-photo" id="learn-photo-2" src="" alt="">
+        </div>
+        <div class="flashcard-name-panel" id="learn-name-panel">
+          <div class="flashcard-name" id="learn-name"></div>
+        </div>
+      </div>
+      <div class="flashcard-hint">הקש/י על הכרטיס כדי לראות את השם</div>
+    </div>
+
+    <div class="nav-row">
+      <button class="nav-btn" id="learn-prev">הקודם ←</button>
+      <div class="nav-counter" id="learn-counter">1 / 23</div>
+      <button class="nav-btn" id="learn-next">→ הבא</button>
+    </div>
+  </section>
+
+  <!-- ===== מסך: משחק זיכרון ===== -->
+  <section id="screen-memory" class="screen">
+    <div class="topbar">
+      <button class="back-btn" data-go="menu">→ תפריט</button>
+      <div class="topbar-title">משחק זיכרון</div>
+      <button class="restart-btn" id="memory-restart">🔄 סבב חדש</button>
+    </div>
+    <div class="memory-grid" id="memory-grid"></div>
+    <div class="memory-win" id="memory-win" hidden>
+      <div class="celebrate">🎉 כל הכבוד! מצאת את כל הזוגות! 🎉</div>
+      <button class="menu-btn small" id="memory-again">סבב נוסף</button>
+    </div>
+  </section>
+
+  <!-- ===== מסך: לכתוב את השם ===== -->
+  <section id="screen-typing" class="screen">
+    <div class="topbar">
+      <button class="back-btn" data-go="menu">→ תפריט</button>
+      <div class="topbar-title">לכתוב את השם</div>
+      <div class="topbar-spacer"></div>
+    </div>
+
+    <div class="typing-card">
+      <div class="flashcard-number" id="type-number">1</div>
+      <img class="flashcard-photo" id="type-photo" src="" alt="">
+      <div class="stars" id="type-stars">☆☆☆</div>
+    </div>
+
+    <div class="answer-display" id="answer-display"></div>
+    <div class="feedback" id="type-feedback"></div>
+
+    <div class="keyboard" id="keyboard"></div>
+
+    <div class="type-actions">
+      <button class="action-btn hint" id="type-hint">💡 רמז</button>
+      <button class="action-btn back-letter" id="type-back">⌫ מחיקה</button>
+      <button class="action-btn check" id="type-check">✔ בדיקה</button>
+      <button class="action-btn skip" id="type-skip">שחקן הבא ↺</button>
+    </div>
+  </section>
+
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
