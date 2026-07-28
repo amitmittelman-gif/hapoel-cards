@@ -1,3 +1,20 @@
+// ===== מצב כהה / בהיר =====
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  document.getElementById('theme-toggle').textContent = theme === 'dark' ? '☀️' : '🌙';
+  localStorage.setItem('hapoelTheme', theme);
+}
+function initTheme() {
+  const saved = localStorage.getItem('hapoelTheme');
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+}
+document.getElementById('theme-toggle').addEventListener('click', () => {
+  const current = document.documentElement.getAttribute('data-theme');
+  applyTheme(current === 'dark' ? 'light' : 'dark');
+});
+initTheme();
+
 // ===== ניווט בין מסכים =====
 document.querySelectorAll('[data-go]').forEach(btn => {
   btn.addEventListener('click', () => showScreen(btn.dataset.go));
