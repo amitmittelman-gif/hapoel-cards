@@ -36,6 +36,14 @@
         <span class="menu-icon">✍️</span>
         <span>לכתוב את השם</span>
       </button>
+      <button class="menu-btn" data-go="match">
+        <span class="menu-icon">🔗</span>
+        <span>משחק התאמה</span>
+      </button>
+      <button class="menu-btn" data-go="lineup">
+        <span class="menu-icon">⚽</span>
+        <span>בניית הרכב</span>
+      </button>
     </div>
 
     <div class="progress-bar-wrap">
@@ -80,6 +88,11 @@
       <div class="topbar-title">משחק זיכרון</div>
       <button class="restart-btn" id="memory-restart">🔄 סבב חדש</button>
     </div>
+    <div class="mode-row" id="memory-mode-row">
+      <button class="mode-btn" data-mode="photos">🖼️ תמונות</button>
+      <button class="mode-btn" data-mode="number-name">#️⃣ מספר + שם</button>
+      <button class="mode-btn" data-mode="first-last">✍️ שם פרטי + משפחה</button>
+    </div>
     <div class="memory-grid" id="memory-grid"></div>
     <div class="memory-win" id="memory-win" hidden>
       <div class="celebrate">🎉 כל הכבוד! מצאת את כל הזוגות! 🎉</div>
@@ -95,6 +108,12 @@
       <div class="topbar-spacer"></div>
     </div>
 
+    <div class="level-row" id="type-level-row">
+      <button class="level-btn" data-level="1">רמה 1 · קל</button>
+      <button class="level-btn" data-level="2">רמה 2 · בינוני</button>
+      <button class="level-btn" data-level="3">רמה 3 · קשה</button>
+    </div>
+
     <div class="typing-card">
       <div class="flashcard-number" id="type-number">1</div>
       <img class="flashcard-photo" id="type-photo" src="" alt="">
@@ -103,6 +122,13 @@
 
     <div class="answer-display" id="answer-display"></div>
     <div class="feedback" id="type-feedback"></div>
+
+    <div class="record-row" id="record-row">
+      <button class="record-btn" id="record-btn">🎤 להקליט את עצמי אומר/ת את השם</button>
+      <button class="play-btn" id="play-btn" disabled>▶️ לשמוע</button>
+    </div>
+
+    <div class="letter-choices" id="letter-choices"></div>
 
     <div class="keyboard" id="keyboard"></div>
 
@@ -114,6 +140,42 @@
     </div>
   </section>
 
+  <!-- ===== מסך: משחק התאמה ===== -->
+  <section id="screen-match" class="screen">
+    <div class="topbar">
+      <button class="back-btn" data-go="menu">→ תפריט</button>
+      <div class="topbar-title">משחק התאמה</div>
+      <div class="topbar-score">🏆 <span id="match-score">0</span></div>
+    </div>
+
+    <div class="match-question" id="match-question"></div>
+    <div class="match-prompt-visual" id="match-prompt-visual"></div>
+
+    <div class="match-options" id="match-options"></div>
+    <div class="feedback" id="match-feedback"></div>
+  </section>
+
+  <!-- ===== מסך: בניית הרכב ===== -->
+  <section id="screen-lineup" class="screen">
+    <div class="topbar">
+      <button class="back-btn" data-go="menu">→ תפריט</button>
+      <div class="topbar-title">בניית הרכב</div>
+      <button class="restart-btn" id="lineup-reset">🔄 איפוס</button>
+    </div>
+    <div class="lineup-hint">הקש/י על משבצת ריקה כדי לבחור שחקן לעמדה</div>
+    <div class="pitch" id="pitch"></div>
+    <div class="lineup-complete" id="lineup-complete" hidden>🎉 ההרכב מוכן! כל הכבוד! 🎉</div>
+  </section>
+
+</div>
+
+<!-- ===== חלון בחירת שחקן (לבניית הרכב) ===== -->
+<div class="picker-overlay" id="picker-overlay" hidden>
+  <div class="picker-panel">
+    <div class="picker-title" id="picker-title">בחר/י שחקן</div>
+    <div class="picker-list" id="picker-list"></div>
+    <button class="picker-close" id="picker-close">סגירה</button>
+  </div>
 </div>
 
 <script src="data.js"></script>

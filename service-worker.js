@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hapoel-cards-v3';
+const CACHE_NAME = 'hapoel-cards-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
